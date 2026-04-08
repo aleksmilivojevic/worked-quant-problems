@@ -1,6 +1,6 @@
 # Worked Quant Problems
 
-This repo contains short writeups for three probability/statistics problems:
+This repo contains short writeups for several probability/statistics problems:
 
 - `expected number of longest runs.pdf`: Studies a sequence of $n$ fair coin tosses, defines the longest run of heads and how many times that longest run appears, and argues that the expected number of longest runs converges to $\frac{1}{\ln(2)}$ as $n$ grows.
 
