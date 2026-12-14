@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Expected number of longest runs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Let $L_n$ be the length of the longest run of heads in $n$ independent fair coin tosses, and let $N_n$ count the maximal runs of heads of length $L_n$. Set $N_n=0$ if no heads occur.
+\begin{theorem}
+As $n\to\infty$,
+\[
+\mathbb E N_n=F(\{\log_2 n\})+o(1),\qquad
+F(t)=\sum_{j\in\mathbb Z}2^{t-j}\exp(-2^{t-j}).
+\]
+Here $F$ is continuous, nonconstant and $1$-periodic, with mean $1/\log 2$ (where $\log$ denotes the natural logarithm). In particular, $\mathbb E N_n$ does not converge.
+\end{theorem}
+\begin{proof}
+For $k\ge1$ put $a_{n,k}=\mathbb E[N_n\mathbf1_{\{L_n=k\}}]$. A word with no heads run longer than $k$ is a sequence of blocks consisting of at most $k$ heads followed by a tail, followed by a final block of at most $k$ heads. Mark each heads run of length $k$ by $u$. The corresponding ordinary generating function is
+\[
+\frac{A_k(z,u)}{1-zA_k(z,u)},\qquad A_k(z,u)=\sum_{i=0}^{k-1}z^i+uz^k.
+\]
+Differentiating at $u=1$ and substituting $z=w/2$ gives
+\begin{equation}\label{eq:exact}
+a_{n,k}=2^{-k}[w^{n-k}]
+\frac{(1-w/2)^2}{(1-w+2^{-k-2}w^{k+2})^2}.
+\end{equation}
+Fix $j\in\mathbb Z$ and take $k=\lfloor\log_2 n\rfloor+j$. Write $d=2^{-k-2}$ and $\lambda=nd$. For $s\in\{0,1,2\}$ put $M=n-k-s$. Expansion as formal power series gives
+\[
+\frac1n[w^M](1-w+dw^{k+2})^{-2}
+=\sum_{\ell\ge0}\frac{(-1)^\ell(\ell+1)d^\ell}{n}
+\binom{M-\ell(k+2)+\ell+1}{\ell+1},
+\]
+with terms zero when $M<\ell(k+2)$. For fixed $\ell$, the summand differs from $(-1)^\ell\lambda^\ell/\ell!$ by $o(1)$, since the upper binomial index is $n-O_\ell(\log n)$. Its absolute value is at most $\lambda^\ell/\ell!$: the upper index is at most $n$, and $\binom{n}{\ell+1}\le n^{\ell+1}/(\ell+1)!$. For fixed $j$, $\lambda$ is bounded; hence the coefficient divided by $n$ equals $e^{-\lambda}+o(1)$ by a summable majorant. Combining the three numerator coefficients in \eqref{eq:exact}, we obtain
+\begin{equation}\label{eq:local}
+a_{n,k}=\lambda e^{-\lambda}+o(1).
+\end{equation}
+
+We next justify summing over $k$. Let $q_r(m)$ denote the probability that $m$ tosses contain no $r$ consecutive heads. In a block of $B_r=2^{r+1}+r$ tosses, the number $X$ of occurrences of the pattern $TH^r$ satisfies $\mathbb E X=1$ and $\mathbb E X^2\le2$. Indeed, distinct overlapping occurrences are incompatible, and disjoint occurrences are independent. Cauchy--Schwarz gives $\mathbb P(X>0)\ge1/2$. Partitioning into disjoint blocks gives
+\[
+q_r(m)\le 2^{-\lfloor m/B_r\rfloor}\le 2\exp(-cm/2^r)
+\]
+for some absolute $c>0$, since $B_r\le3\cdot2^r$.
+Put $h_k(s)=[w^s](1-(w/2)A_k(w/2,1))^{-1}$. This counts words ending in a tail with all heads runs of length at most $k$, weighted by their probabilities, as well as the empty word. Thus $h_k(0)=1$ and $h_k(s)=q_{k+1}(s-1)/2$ for $s\ge1$. The differentiated generating function also gives
+\[
+a_{n,k}=2^{-k}\sum_{a+b=n-k}h_k(a)h_k(b).
+\]
+The preceding bound implies, for absolute constants $C,c'>0$,
+\[
+a_{n,k}\le C(n2^{-k})\exp(-c'n2^{-k}),\qquad 1\le k\le n.
+\]
+Indeed, $(a-1)_++(b-1)_+\ge n-k-2$, there are at most $n$ terms, and $(k+2)2^{-k}$ is bounded. For $k=\lfloor\log_2 n\rfloor+j$ this is dominated by $C'2^{-j}\exp(-c'2^{-j})$, summable over $j\in\mathbb Z$. The terms $\lambda e^{-\lambda}$ also have a summable majorant of this form (with possibly different constants). Extending $a_{n,k}$ by zero outside $1\le k\le n$, we may sum the differences in \eqref{eq:local} by dominated convergence. Writing $t=\{\log_2 n\}$, we obtain
+\[
+\mathbb E N_n=\sum_{j\in\mathbb Z}2^{t-j-2}e^{-2^{t-j-2}}+o(1)=F(t)+o(1).
+\]
+
+The defining series for $F$ converges uniformly on $[0,1]$ by geometric decay on one side and exponential decay on the other. Periodicity follows by shifting the index. Its Fourier coefficients are
+\begin{align*}
+\widehat F(h)&=\int_0^1 F(t)e^{-2\pi iht}\,dt\\
+&=\int_{\mathbb R}2^t e^{-2^t}e^{-2\pi iht}\,dt\\
+&=\frac{1}{\log 2}\Gamma\!\left(1-\frac{2\pi ih}{\log 2}\right),\qquad h\in\mathbb Z.
+\end{align*}
+The zeroth coefficient is $1/\log 2$ and the first is nonzero because the gamma function has no zeros. For each $t\in[0,1)$, the integers $n_m=\lfloor 2^{m+t}\rfloor$ have $\{\log_2 n_m\}\to t$ (for $t=0$ they are powers of two). Thus nonconstancy rules out convergence.
+\end{proof}
+
+For example, numerical evaluation gives
+\[
+F(0)\approx1.4427042067,\qquad F(1/2)\approx1.4426858751,
+\]
+whereas $1/\log 2\approx1.4426950409$. These small oscillations persist at arbitrarily large $n$. Replacing the sum by an integral would give its period average, but the logarithmic mesh is fixed at $\log 2$ and does not tend to zero. This is why the integral does not give an ordinary limit.
+\end{document}
