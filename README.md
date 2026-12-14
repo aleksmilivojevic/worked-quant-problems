@@ -2,7 +2,7 @@
 
 This repo contains short writeups for several probability/statistics problems:
 
-- `expected number of longest runs.pdf`: Studies a sequence of $n$ fair coin tosses, defines the longest run of heads and how many times that longest run appears, and argues that the expected number of longest runs converges to $\frac{1}{\ln(2)}$ as $n$ grows.
+- `expected number of longest runs.pdf`: Studies a sequence of $n$ fair coin tosses, defines the longest run of heads and how many times that longest run appears, and studies the expected number of longest runs. **Correction:** this expectation does not converge; its asymptotic is $F(\{\log_2 n\})+o(1)$, where $F(t)=\sum_{j\in\mathbb Z}2^{t-j}\exp(-2^{t-j})$ is nonconstant and 1-periodic, with mean $1/\ln 2$. The original PDF's convergence claim is incorrect.
 
 - `three numbers game.pdf`: Solves the optimal stopping version of the "three numbers" game, where three i.i.d. uniform `[0,1]` draws arrive one at a time and you want to maximize the chance of stopping on the largest. The writeup derives the optimal double-threshold strategy.
 
